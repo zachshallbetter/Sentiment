@@ -36,7 +36,7 @@ Checked by running the files in this repository:
 - `utils/analysisUtilities.js` has a syntax error (`export const TextAnalysisUtilities = TextAnalysisUtilities;`) and imports `/utils/textUtilities` (an absolute path) and `../analyzer` (no extension), and reads a `config/customWordlist.json` that is in `data/`.
 - `index.js` starts, but its route runs `analyzer.py`, which is not in the repository (the analyzer is `analyzer.js`), so every request would return a 500.
 - `npm test` is the npm placeholder and exits with an error. `tests/evaluateSentiment.py` calls `sentimentAnalyzer.js` and reads `./testData/sentimentTestSamples.json`; neither exists (the samples are in `data/`).
-- The `Dockerfile` has not been built or run. It also contains a Datadog agent install step that does not belong to this project.
+- The `Dockerfile` has not been built or run.
 - No accuracy figure has been measured.
 
 ## Contributing
