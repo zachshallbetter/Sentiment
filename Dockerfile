@@ -106,26 +106,6 @@ VOLUME ["/home/jovyan/${APP_NAME}-data"]
 EXPOSE 8888 3000
 CMD ["zsh"]
 
-# Install or Update to the latest Agent 7 version on Docker
-# Enable APM Instrumentation
-RUN bash -c "$(curl -L https://s3.amazonaws.com/dd-agent/scripts/install_script_docker_injection.sh)"
-
-# Install the Datadog Agent
-RUN docker run -d --name dd-agent \
-    -e DD_API_KEY=580bb19769108f2969f46b72703593b5 \
-    -e DD_SITE="us5.datadoghq.com" \
-    -e DD_APM_ENABLED=true \
-    -e DD_APM_NON_LOCAL_TRAFFIC=true \
-    -e DD_APM_RECEIVER_SOCKET=/opt/datadog/apm/inject/run/apm.socket \
-    -e DD_DOGSTATSD_SOCKET=/opt/datadog/apm/inject/run/dsd.socket \
-    -e DD_DOGSTATSD_NON_LOCAL_TRAFFIC=true \
-    -v /opt/datadog/apm:/opt/datadog/apm \
-    -v /var/run/docker.sock:/var/run/docker.sock:ro \
-    -v /proc/:/host/proc/:ro \
-    -v /sys/fs/cgroup/:/host/sys/fs/cgroup:ro \
-    -v /var/lib/docker/containers:/var/lib/docker/containers:ro \
-    gcr.io/datadoghq/agent:7
-
 # Extend aliases for installed apps with additional useful commands
 RUN echo "alias ls='ls --color=auto'" >> ~/.zshrc && \
     echo "alias ll='ls -l'" >> ~/.zshrc && \
