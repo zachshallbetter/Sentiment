@@ -16,7 +16,7 @@ Please give a reasonable window to ship a fix before any public disclosure.
 
 ## Scope
 
-Sentiment is a Node.js text-analysis utility. `index.js` starts an Express server whose `/analyze` route builds a shell command from the request body's `text` field and runs it with `child_process.exec`. That route is in scope for any report about command injection or unsafe input handling. The repository's `Dockerfile` and compose files are in scope for container configuration issues.
+Sentiment is a Node.js text-analysis utility. `index.js` starts an Express server whose `/analyze` route passes the request body's `text` field (1 to 5000 characters) as a single argument to a Python script with `child_process.execFile`, with a 10 second timeout and no shell. That route is in scope for any report about command injection or unsafe input handling. The repository's `Dockerfile` and compose files are in scope for container configuration issues.
 
 ## Supported versions
 
