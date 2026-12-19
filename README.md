@@ -1,10 +1,10 @@
 # Sentiment
 
-**Score the sentiment of text in Node.js.** This prototype normalizes text and uses AFINN plus a custom word list to classify it.
+**Score the sentiment of text in Node.js.** The prototype normalizes text and uses AFINN plus a custom word list to classify it.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**It does not run as committed.** The pieces were written against each other but never joined; see [Status and limitations](#status-and-limitations). This README describes what is in the repository, not a working tool.
+> The source modules have not been wired together into a runnable tool. See [Status and limitations](#status-and-limitations).
 
 ## What is in the repository
 
