@@ -1,6 +1,8 @@
 # Sentiment
 
-An early prototype of a text sentiment scorer in Node.js. It is meant to normalize and spell-correct a piece of text, score it against the AFINN word list in [`natural`](https://www.npmjs.com/package/natural) plus a custom word list, and report a category such as Positive or Negative. A small Express server is meant to expose that as `POST /analyze`.
+**Score the sentiment of text in Node.js.** This prototype normalizes text and uses AFINN plus a custom word list to classify it.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **It does not run as committed.** The pieces were written against each other but never joined; see [Status and limitations](#status-and-limitations). This README describes what is in the repository, not a working tool.
 
